@@ -17,7 +17,7 @@
 > nginx=stable
 > sudo add-apt-repository ppa:nginx/$nginx
 ```
-*Update and upgrade 
+* Update and upgrade 
 ```bash
 > sudo apt-get update
 > sudo apt-get full-upgrade
