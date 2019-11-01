@@ -1,4 +1,4 @@
-#Update Nginx
+# Update Nginx
 * Check version
 ```bash
 > sudo nginx -V
