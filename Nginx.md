@@ -26,7 +26,7 @@
 ```bash
 > sudo nginx -v
 ```
-*restart the service
+* restart the service
 ```bash
 > sudo service nginx restart
 ```
