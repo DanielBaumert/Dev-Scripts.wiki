@@ -3,6 +3,7 @@ Create a folder named "dotnet" under "/usr/src/" navigate into the folder
 
 # Download
 download the arm32 of SDK and Runtime and the unzip
+| SKD and Runtime!
 
 # Registrieren
 Write "export PATH=$PATH:/usr/src/dotnet" on the end into the "~/.bashrc" file
