@@ -34,8 +34,24 @@ mysql> FLUSH PRIVILEGES;
 > systemctl enable gitea
 > systemctl daemon-reload
 > systemctl start gitea
+> rm /etc/nginx/sites-enabled/default  
+> nano /etc/nginx/sites-enabled/git
 ```
-Now view the web page
+```nano
+server {
+    listen 80;
+    server_name git.example.com;
+
+    location / {
+        proxy_pass http://localhost:3000;
+    }
+}
+```
+```bash
+> service nginx restart
+```
+Now view the web page: ```http:\\[ip]
+
 # Config file page
 ``/usr/local/bin/custom/conf/app.ini``
 
