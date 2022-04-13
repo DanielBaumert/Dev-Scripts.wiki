@@ -74,3 +74,64 @@ sudo certbot --nginx -d <example.com> -d www.<example.com>
 ```bash
 sudo systemctl status certbot.timer
 ```
+# Self sign ssl 
+## Creating the SSL Certificate
+```bash
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/<example.com>.key -out /etc/ssl/certs/<example.com>.crt
+sudo openssl dhparam -out /etc/nginx/<example.com>.pem 4096
+```
+## Configuring SSL
+```bash
+sudo nano /etc/nginx/snippets/<example.com>.conf
+```
+* <example.com>.conf - file
+```conf
+ssl_certificate /etc/ssl/certs/<example.com>.crt;
+ssl_certificate_key /etc/ssl/private/<example.com>.key;
+```
+```bash
+sudo nano /etc/nginx/snippets/<example.com>.conf
+```
+```conf
+ssl_protocols TLSv1.3;
+ssl_prefer_server_ciphers on;
+ssl_dhparam /etc/nginx/<example.com>.pem; 
+ssl_ciphers EECDH+AESGCM:EDH+AESGCM;
+ssl_ecdh_curve secp384r1;
+ssl_session_timeout  10m;
+ssl_session_cache shared:SSL:10m;
+ssl_session_tickets off;
+ssl_stapling on;
+ssl_stapling_verify on;
+resolver 8.8.8.8 8.8.4.4 valid=300s;
+resolver_timeout 5s;
+# Disable strict transport security for now. You can uncomment the following
+# line if you understand the implications.
+#add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload";
+add_header X-Frame-Options DENY;
+add_header X-Content-Type-Options nosniff;
+add_header X-XSS-Protection "1; mode=block";
+```
+## Config Nginx to Use
+```bash
+sudo nano /etc/nginx/sites-available/<example.com>
+```
+```
+server {
+    listen 80;
+    listen [::]:80;
+    server_name <example.com> www.<example.com>;
+    return 301 https://$server_name$request_uri;
+}
+
+server {
+    
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    include snippets/<example.com>.conf;
+    include snippets/<example.com>.conf;
+    ... 
+    server_name <example.com> www.<example.com>;
+    ... 
+}
+```
