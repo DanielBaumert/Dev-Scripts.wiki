@@ -30,9 +30,7 @@ sudo nginx -v
 ```bash
 sudo service nginx restart
 ```
-
 # Certbot and Nginx
-
 ## Installing Certbot
 ``` bash
 sudo apt install certbot python3-certbot-nginx
