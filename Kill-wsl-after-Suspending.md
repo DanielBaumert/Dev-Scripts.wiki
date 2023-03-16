@@ -1,0 +1,3 @@
+```bash
+gps "*wsl*" | kill
+```
