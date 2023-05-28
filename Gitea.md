@@ -14,6 +14,7 @@ mysql> FLUSH PRIVILEGES;
 ```bash
 > wget -O gitea https://dl.gitea.io/gitea/1.12.2/gitea-1.12.2-linux-amd64
 > cp gitea /usr/local/bin/gitea
+> cd /usr/local/bin
 > chmod +x gitea
 > adduser \
    --system \
