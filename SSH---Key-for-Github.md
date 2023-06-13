@@ -19,5 +19,5 @@ Host [website.domain with sub]
   HostName [website.domain with sub]
   User git
   PreferredAuthentications publickey
-  IdentityFile ~/.ssh/[key-file]
+  IdentityFile ~/.ssh/[name]
 ```
